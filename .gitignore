@@ -1,0 +1,24 @@
+*.dSYM
+index
+a.out
+*.out
+*.exe
+*.dSYM/
+
+build/
+dist/
+bin/
+
+
+*.a        # static libs
+*.so       # shared libs (Linux)
+*.dylib    # macOS libs
+
+
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+*.log
+*.tmp
