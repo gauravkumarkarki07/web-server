@@ -1,18 +1,63 @@
-struct HttpRequest
+#include <time.h>
+
+struct StatusLine
 {
-    char method
+    char *httpVersion;
+    int statusCode;
+    char *reasonPhrase;
 };
 
-int constructResponseHeaders()
+struct Headers
 {
-    char response[1024];
-    const char *status_line = "HTTP/1.1 200 OK\r\n";
-    const char *content_type = "Content-Type: text/html\r\n";
-    const char *connection = "Connection: close\r\n";
-    const char *body = "<html><body><h1>Hello, World!</h1></body></html>";
+    char *contentType;
+    int contentLength;
+    char *date;
+    char *server;
+};
 
-    snprintf(response, sizeof(response), "%s%s%s\r\n%s", status_line, content_type, connection, body);
+struct HttpResponse
+{
+    struct StatusLine statusLine;
+    struct Headers headers;
+    char *body;
+};
 
-    printf("%s", response);
-    return 0;
+struct Headers constructHeaders()
+{
+    time_t now = time(NULL);
+
+    struct Headers headers;
+    headers.contentType = "application/json";
+
+    headers.contentLength = 3;
+
+    char buffer[128];
+    strftime(buffer, sizeof(buffer),
+             "%a, %d %b %Y %H:%M:%S GMT",
+             gmtime(&now));
+
+    headers.date = strdup(buffer);
+
+    headers.server = "Gaurav's Server";
+
+    return headers;
 }
+
+struct StatusLine constructStatusline()
+{
+    struct StatusLine statusLine;
+    statusLine.httpVersion = "HTTP/1.1";
+    statusLine.statusCode = 200;
+    statusLine.reasonPhrase = "OK";
+
+    return statusLine;
+}
+
+struct HttpResponse constructResponse()
+{
+    struct HttpResponse response;
+    response.statusLine = constructStatusline();
+    response.headers = constructHeaders();
+    response.body = "Hey";
+    return response;
+};

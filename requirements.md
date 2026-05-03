@@ -12,6 +12,7 @@ Requirement
   - Does not need auth and any of those
   - Rate limit based on Ip
   - Rate Limit do'not need to be configurable
+  - Only Get and options request for now
 
 - Entities
   - Server listen for http connection
